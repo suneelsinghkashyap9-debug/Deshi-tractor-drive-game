@@ -17,6 +17,9 @@ jobs:
           cd tractor
           npm install
           npx cap add android
+          mkdir -p assets
+          cp ../icon.png assets/logo.png
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#f2b705' --splashBackgroundColor '#f2b705'
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
           cd android
           ./gradlew assembleDebug
